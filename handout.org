@@ -1,0 +1,32 @@
+#+TITLE: 
+#+SUBTITLE: 
+#+AUTHOR: 
+#+DATE:
+#+LANGUAGE: ja
+#+LATEX_CLASS: xtufte-handout
+#+LATEX_CLASS_OPTIONS: [a4paper]
+#+CITE_EXPORT: biblatex
+
+
+* 作業メモ                                                         :noexport:
+
+** アウトライン案
+
+** 思考過程
+
+** 参考メモ
+
+
+* Introduction
+
+* Methods
+
+* Results
+
+* Discussion
+
+* Acknowledgements
+
+
+
+#+PRINT_BIBLIOGRAPHY:

@@ -1,0 +1,19 @@
+org-mode
+
+ (fig "#+CAPTION: " p n
+      "#+ATTR_LATEX: :float figure :width \\linewidth" n)
+
+ (fig* "#+CAPTION: " p n
+       "#+ATTR_LATEX: :float multicolumn :width \\linewidth" n)
+
+ (mfig "#+CAPTION: " p n
+       "#+ATTR_LATEX: :float marginfigure :placement {} :width \\marginparwidth" n)
+
+ (tbl "#+CAPTION: " p n
+      "#+ATTR_LATEX: :booktabs t" n)
+
+ (tbl* "#+CAPTION: " p n
+       "#+ATTR_LATEX: :float multicolumn :booktabs t" n)
+
+ (mtbl "#+CAPTION: " p n
+       "#+ATTR_LATEX: :float margintable :placement {} :booktabs t" n)

@@ -1,0 +1,85 @@
+#+TITLE: サンプル文書
+#+SUBTITLE: サブタイトル
+#+AUTHOR: 著者名
+#+DATE: 2026年3月
+#+LATEX_CLASS: xtufte-handout
+#+LATEX_CLASS_OPTIONS: [a4paper]
+#+CITE_EXPORT: biblatex
+
+\newthought{Introduction はじめに} これはxtufte-handoutのサンプル文書です。
+余白にサイドノートを配置できるのがTufte styleの特徴です。
+
+* 第一節
+
+本文はここに書きます。長い文章でも自然に流れるように組版されます。
+日本語テキストも問題なく処理されます[fn::これはサイドノートです。余白に表示されます。]。
+
+** 小節
+
+小節の本文です。Tufte styleでは見出しはシンプルに表示されます[fn:1]。
+
+
+[fn:1] [cite/t:@takenoshita2008-lo]
+
+* 第二節
+
+\newthought{新しいトピック} 段落の冒頭に使うと、スモールキャップスで強調されます。
+
+** 表
+
+本文中に表を描画し、キャプションをつけるのは、単に =:booktabs t= でいける。
+
+#+CAPTION: 都市別人口データ City
+#+ATTR_LATEX: :booktabs t
+| 都市 | 人口（万人） | 面積（km²） |
+|------+--------------+-------------|
+| 東京 |         1396 |        2194 |
+| 大阪 |          882 |        1905 |
+| 京都 |          146 |         828 |
+| 福岡 |          162 |         343 |
+
+
+余白に表を入れるときは、 =margintable= 環境を使う
+
+#+CAPTION: 小さな表
+#+ATTR_LATEX: :float margintable :booktabs t :placement {}
+|1|2|
+|3|4|
+
+
+余白までいっぱいに使う表は、 =:float multicolumn=  にすると =table*= 環境になる。
+
+#+CAPTION: 日本主要都市の統計データ
+#+ATTR_LATEX: :float multicolumn :booktabs t
+| 都市 | 人口（万人） | 面積（km²） | 人口密度（人/km²） | GDP（兆円） | 主要産業 |
+|------+--------------+-------------+--------------------+-------------+----------|
+| 東京 |         1396 |        2194 |               6364 |          95 | 金融・IT |
+| 大阪 |          882 |        1905 |               4630 |          40 | 製造・商業 |
+| 京都 |          146 |         828 |               1763 |          15 | 観光・伝統産業 |
+| 福岡 |          162 |         343 |               4723 |          12 | 物流・観光 |
+| 札幌 |          197 |        1121 |               1757 |          10 | 農業・観光 |
+
+
+* 図のサンプル
+
+** 通常の図（本文幅）
+
+#+CAPTION: 正規分布の確率密度関数
+#+ATTR_LATEX: :float figure
+[[file:resources/fig-normal.pdf]]
+
+** 幅広の図（本文＋余白）
+
+#+CAPTION: 複数の正規分布
+#+ATTR_LATEX: :float multicolumn
+[[file:resources/fig-wide.pdf]]
+
+
+** 余白の図
+
+#+CAPTION: シンプルな正弦波
+#+ATTR_LATEX: :float marginfigure :placement {}
+[[file:resources/fig-small.pdf]]
+
+
+#+PRINT_BIBLIOGRAPHY: 

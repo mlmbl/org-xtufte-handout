@@ -1,0 +1,91 @@
+#+TITLE: org-xtufte-handout
+#+LANGUAGE: ja
+
+研究会や授業の配布資料（ハンドアウト）を [[https://ctan.org/pkg/xtufte][xtufte]] パッケージを使って Tufte 形式で生成するための Org mode テンプレートリポジトリです。
+
+* 必要環境
+
+- Emacs (Org mode 9.6 以降)
+- TeX Live 2024 以降（=xtufte= パッケージを含む）
+- LuaLaTeX
+- Biber
+- latexmk
+
+* リポジトリの構成
+
+#+begin_example
+.
+├── .dir-locals.el       # Emacs ローカル設定
+├── .latexmkrc           # latexmk 設定
+├── handout.org          # テンプレートファイル
+├── templates/           # tempel スニペット
+│   └── templates
+├── resources/           # 画像などのリソース
+└── sample/              # サンプル出力
+#+end_example
+
+* 使い方
+
+=handout.org= をコピーして編集してください。=C-c C-e l p= で PDF を生成します。
+
+* Tufte スタイルについて
+
+[[https://www.edwardtufte.com/][Edward Tufte]] のデザイン思想に基づくレイアウトが特徴です。本文は左寄せの狭いカラムに組まれ、右側の広い余白にサイドノート・キャプション・引用などが配置されます。
+
+** Org footnote は自動的に sidenote になる
+
+Org mode の脚注記法 =[fn::注釈テキスト]= は、xtufte によって自動的に余白のサイドノートに変換されます。
+
+#+begin_example
+本文テキスト[fn::これはサイドノートになります。]が続きます。
+#+end_example
+
+** 文献の引用はサイドノート内に書く
+
+文献の引用は =[cite:@key]= ではなく、サイドノート内に書くことを推奨します。
+
+#+begin_example
+本文テキスト[fn::[cite:@key] 補足説明。]が続きます。
+#+end_example
+
+こうすることで引用が余白に表示され、本文の流れを妨げません。
+
+** \newthought
+
+段落の冒頭に =\newthought{テキスト}= を使うと、スモールキャップスで強調された段落書き出しになります。
+
+* 図と表の挿入
+
+tempel スニペットを使うと入力が楽です。=M-x tempel-insert= または設定したキーバインドでスニペットを呼び出してください。
+
+| スニペット名 | 内容                         |
+|--------------+------------------------------|
+| =fig=        | 通常の図（本文幅）           |
+| =fig*=       | 幅広の図（本文＋余白全幅）   |
+| =mfig=       | 余白の図                     |
+| =tbl=        | 通常の表（本文幅）           |
+| =tbl*=       | 幅広の表（本文＋余白全幅）   |
+| =mtbl=       | 余白の表                     |
+
+キャプションは常に余白に表示されます。これは xtufte の仕様です。
+
+* .dir-locals.el による設定
+
+プロジェクトディレクトリの =.dir-locals.el= で以下を制御しています。
+
+- LaTeX コンパイラ: LuaLaTeX
+- PDF 生成: latexmk 経由
+- LaTeX クラス: =xtufte-handout= の定義
+- 読み込むパッケージ: =luatexja-preset=, =booktabs=, =units=, =graphicx=
+- 画像のデフォルト設定: =\setkeys{Gin}{...}=
+- 目次: 非表示
+- 文献エクスポート: biblatex
+- tempel スニペットパス: =templates=
+
+これらの設定は org ファイルに =#+LATEX_HEADER:= 等を書かずに済むようにするためのものです。
+
+* .latexmkrc による設定
+
+- コンパイラ: LuaLaTeX
+- 文献処理: Biber
+- PDF プレビュー: Emacs（pdf-tools）
